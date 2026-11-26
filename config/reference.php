@@ -1622,6 +1622,10 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         form_error_normalizer?: bool|Param, // Default: false
  *         knp_pagination_normalizer?: bool|Param, // Default: false
  *     },
+ *     request_format?: list<array{ // Default: []
+ *         pattern?: scalar|Param|null,
+ *         format?: scalar|Param|null,
+ *     }>,
  * }
  * @psalm-type SiganushkaOrderConfig = array{
  *     order_class?: scalar|Param|null,
