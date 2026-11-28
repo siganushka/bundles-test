@@ -19,16 +19,18 @@ class UserFixtures extends Fixture
 
     public function load(ObjectManager $manager): void
     {
+        $random = base_convert((string) random_int(0, 36 ** 8 - 1), 10, 36);
+
         $user0 = $this->userRepository->createNew();
-        $user0->setIdentifier(uniqid('siganushka.'));
+        $user0->setIdentifier('siganushka.'.$random);
         $user0->setPassword($this->passwordHasher->hashPassword($user0, '123456'));
 
         $user1 = $this->userRepository->createNew();
-        $user1->setIdentifier(uniqid('zhangsan.'));
+        $user1->setIdentifier('zhangsan.'.$random);
         $user1->setPassword($this->passwordHasher->hashPassword($user1, '123456'));
 
         $user2 = $this->userRepository->createNew();
-        $user2->setIdentifier(uniqid('lisi.'));
+        $user2->setIdentifier('lisi.'.$random);
         $user2->setPassword($this->passwordHasher->hashPassword($user2, '123456'));
         $user2->setEnabled(false);
 
