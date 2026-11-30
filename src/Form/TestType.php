@@ -17,7 +17,7 @@ class TestType extends AbstractType
     {
         $builder
             ->add('option', TextType::class, [
-                'label' => 'Option',
+                'label' => 'Option...',
                 'constraints' => new NotBlank(),
                 'row_attr' => ['class' => 'foo_class'],
             ])

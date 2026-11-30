@@ -20,23 +20,24 @@
  *     package_specifier?: string, // Remote "package-name/path" specifier, defaults to the import name
  *     type?: 'js'|'css'|'json',
  *     entrypoint?: bool,
+ *     esm?: bool,                 // Whether jsDelivr's ESM build is used, defaults to true
  * }>
  */
 return [
-    'app' => ['path' => './assets/app.js', 'entrypoint' => true],
+    '@hotwired/stimulus' => ['version' => '3.2.2'],
+    '@orchidjs/sifter' => ['version' => '1.2.0'],
+    '@orchidjs/unicode-variants' => ['version' => '1.2.2'],
+    '@popperjs/core' => ['version' => '2.11.8'],
     '@symfony/stimulus-bundle' => ['path' => './vendor/symfony/stimulus-bundle/assets/dist/loader.js'],
     'admin' => ['path' => '@siganushka/admin-bundle/admin.js', 'entrypoint' => true],
-    '@hotwired/stimulus' => ['version' => '3.2.2'],
+    'app' => ['path' => './assets/app.js', 'entrypoint' => true],
+    'bootstrap' => ['version' => '5.3.9'],
+    'bootstrap-icons/font/bootstrap-icons.min.css' => ['version' => '1.13.2', 'type' => 'css'],
+    'bootstrap/dist/css/bootstrap.min.css' => ['version' => '5.3.9', 'type' => 'css'],
+    'js-cookie' => ['version' => '3.0.8'],
     'tom-select' => ['version' => '2.7.0'],
-    '@orchidjs/sifter' => ['version' => '1.1.0'],
-    '@orchidjs/unicode-variants' => ['version' => '1.2.2'],
-    'tom-select/dist/css/tom-select.default.min.css' => ['version' => '2.7.0', 'type' => 'css'],
-    'tom-select/dist/css/tom-select.default.css' => ['version' => '2.7.0', 'type' => 'css'],
     'tom-select/dist/css/tom-select.bootstrap4.css' => ['version' => '2.7.0', 'type' => 'css'],
     'tom-select/dist/css/tom-select.bootstrap5.css' => ['version' => '2.7.0', 'type' => 'css'],
-    'bootstrap/dist/css/bootstrap.min.css' => ['version' => '5.3.8', 'type' => 'css'],
-    'bootstrap-icons/font/bootstrap-icons.min.css' => ['version' => '1.13.2', 'type' => 'css'],
-    'js-cookie' => ['version' => '3.0.8'],
-    'bootstrap' => ['version' => '5.3.8'],
-    '@popperjs/core' => ['version' => '2.11.8'],
+    'tom-select/dist/css/tom-select.default.css' => ['version' => '2.7.0', 'type' => 'css'],
+    'tom-select/dist/css/tom-select.default.min.css' => ['version' => '2.7.0', 'type' => 'css'],
 ];
