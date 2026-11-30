@@ -51,7 +51,7 @@ class MediaController extends AbstractController
     #[Route('/MediaType')]
     public function MediaType(Request $request, MediaRepository $repository): Response
     {
-        $media = $repository->findBy([], ['id' => 'ASC']);
+        $media = $repository->findBy([], ['id' => \SortDirection::Ascending]);
         $data = [
             'media1' => $media[0] ?? null,
             'media3' => $media[0] ?? null,
