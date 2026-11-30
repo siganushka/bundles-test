@@ -9,6 +9,6 @@ siganushka_media:
             optimize: true
         test_video:
             constraint: video
-            constraint_options: { minWidth: 1280, minHeight: 720 }
+            constraint_options: { minWidth: 720 }
         test_pdf:
             constraint_options: { extensions: ['pdf'] }
