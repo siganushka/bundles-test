@@ -24,7 +24,7 @@ siganushka_media:
     stateless: true
 
 siganushka_product:
-    resource: "@SiganushkaProductBundle/src/Controller/"
+    resource: "@SiganushkaProductBundle/config/routes.php"
     prefix: /rest
     stateless: true
 
