@@ -142,8 +142,10 @@
           </div>
           <a href="{{ path('app_order_show', {id: _item.number}) }}">{{ 'generic.detail'|trans }}</a>
           <a href="{{ path('app_order_edit', {id: _item.number}) }}">{{ 'generic.edit'|trans }}</a>
-          <a href="{{ path('app_order_delete', {id: _item.number, _token: csrf_token('delete' ~ _item.number)}) }}" onclick="return confirm('{{ 'generic.delete_confirmation'|trans }}')">{{ 'generic.delete'|trans }}</a>
+          <button type="submit" form="delete-order" formaction="{{ path('app_order_delete', {id: _item.number}) }}" formmethod="post" name="_token" value="{{ csrf_token('delete_order_' ~ _item.number) }}" class="btn btn-link p-0 align-baseline" onclick="return confirm('{{ 'generic.delete_confirmation'|trans }}')">{{ 'generic.delete'|trans }}</button>
         </td>
     {% endblock %}
   {% endembed %}
+
+  <form id="delete-order" method="post" class="d-none"></form>
 {% endblock %}

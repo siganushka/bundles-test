@@ -22,8 +22,10 @@
       <td class="text-nowrap">{{ _item.width and _item.height ? _item.width ~ '*' ~ _item.height : '-' }}</td>
       <td class="text-nowrap">{{ _item.createdAt|intl_date }}</td>
       <td class="text-nowrap">
-        <a href="{{ path('app_media_delete', {id: _item.hash, _token: csrf_token('delete' ~ _item.hash)}) }}" onclick="return confirm('{{ 'generic.delete_confirmation'|trans }}')">{{ 'generic.delete'|trans }}</a>
+        <button type="submit" form="delete-media" formaction="{{ path('app_media_delete', {id: _item.hash}) }}" formmethod="post" name="_token" value="{{ csrf_token('delete_media_' ~ _item.hash) }}" class="btn btn-link p-0 align-baseline" onclick="return confirm('{{ 'generic.delete_confirmation'|trans }}')">{{ 'generic.delete'|trans }}</button>
       </td>
     {% endblock %}
   {% endembed %}
+
+  <form id="delete-media" method="post" class="d-none"></form>
 {% endblock %}

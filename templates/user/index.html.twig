@@ -28,8 +28,10 @@
       <td class="text-nowrap">
         <a href="{{ path('app_user_show', {id: _item.id}) }}">{{ 'generic.show'|trans }}</a>
         <a href="{{ path('app_user_edit', {id: _item.id}) }}">{{ 'generic.edit'|trans }}</a>
-        <a href="{{ path('app_user_delete', {id: _item.id, _token: csrf_token('delete' ~ _item.id)}) }}" onclick="return confirm('{{ 'generic.delete_confirmation'|trans }}')">{{ 'generic.delete'|trans }}</a>
+        <button type="submit" form="delete-user" formaction="{{ path('app_user_delete', {id: _item.id}) }}" formmethod="post" name="_token" value="{{ csrf_token('delete_user_' ~ _item.id) }}" class="btn btn-link p-0 align-baseline" onclick="return confirm('{{ 'generic.delete_confirmation'|trans }}')">{{ 'generic.delete'|trans }}</button>
       </td>
     {% endblock %}
   {% endembed %}
+
+  <form id="delete-user" method="post" class="d-none"></form>
 {% endblock %}

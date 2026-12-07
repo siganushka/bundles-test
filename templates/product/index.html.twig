@@ -50,10 +50,12 @@
             <small>({{ _item.variants|filter(v => v.enabled)|length }}/{{ _item.variants|length }})</small>
           </a>
           <a href="{{ path('app_product_edit', {id: _item.id}) }}">{{ 'generic.edit'|trans }}</a>
-          <a href="{{ path('app_product_delete', {id: _item.id, _token: csrf_token('delete' ~ _item.id)}) }}" onclick="return confirm('{{ 'generic.delete_confirmation'|trans }}')">{{ 'generic.delete'|trans }}</a>
+          <button type="submit" form="delete-product" formaction="{{ path('app_product_delete', {id: _item.id}) }}" formmethod="post" name="_token" value="{{ csrf_token('delete_product_' ~ _item.id) }}" class="btn btn-link p-0 align-baseline" onclick="return confirm('{{ 'generic.delete_confirmation'|trans }}')">{{ 'generic.delete'|trans }}</button>
         </td>
       {% endblock %}
     {% endembed %}
+
+    <form id="delete-product" method="post" class="d-none"></form>
 
     <div class="offcanvas offcanvas-end w-auto" data-bs-backdrop="static" tabindex="-1" {{ stimulus_target('product-variants-edit', 'offcanvas') }}>
       <div class="offcanvas-header bg-light border-bottom">
