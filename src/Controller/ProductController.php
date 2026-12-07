@@ -53,15 +53,6 @@ class ProductController extends AbstractController
         return $this->repository->createQueryBuilderFromDto('p', $dto);
     }
 
-    protected function isGrantedForOperation(string $operation): bool
-    {
-        return match ($operation) {
-            self::OPERATION_CREATE,
-            self::OPERATION_UPDATE => true,
-            default => false,
-        };
-    }
-
     #[Route('/choices', methods: 'POST')]
     public function choices(Request $request, Environment $twig): Response
     {
