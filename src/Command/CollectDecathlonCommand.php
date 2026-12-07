@@ -155,6 +155,6 @@ class CollectDecathlonCommand extends Command
             throw new \RuntimeException('Token not found.');
         };
 
-        return $this->cache->get(__METHOD__, $callback);
+        return $this->cache->get(str_replace(['\\', ':'], '_', __METHOD__), $callback);
     }
 }
