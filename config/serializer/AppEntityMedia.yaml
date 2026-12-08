@@ -20,5 +20,7 @@ App\Entity\Media:
             groups: []
         height:
             groups: []
+        lastUploadedAt:
+            groups: []
         createdAt:
             groups: []
