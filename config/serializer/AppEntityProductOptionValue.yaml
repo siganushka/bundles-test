@@ -17,4 +17,4 @@ App\Entity\ProductOptionValue:
         updatedAt:
             groups: [product_option.item, product.item, product.collection]
         variantsCount:
-            groups: [product_option.item, product.item, product.collection]
+            groups: [product_option.item, product.item]
