@@ -13,9 +13,11 @@ export default class extends Controller {
 
   optionsChanged(event) {
     const { options } = event.detail
-    const optionsValue = options.map(v => v.values.split(',').map(v => v.trim()).filter(v => v))
+    const optionsValue = options
+      .filter(v => v.values.trim())
+      .map(v => v.values.split(',').map(v => v.trim()).filter(v => v))
 
-    const variantIsInvalid = (el) => {
+    const variantIsValid = (el) => {
       const name = el.querySelector('input[name*="[name]"]')?.value
       if (!name || typeof name !== 'string') {
         return true
@@ -31,7 +33,7 @@ export default class extends Controller {
     }
 
     const variantsEntry = this.element.querySelectorAll('[data-siganushka-generic-collection-target="entry"]')
-    const variants = Array.from(variantsEntry).filter(variantIsInvalid).map(item => {
+    const variants = Array.from(variantsEntry).filter(variantIsValid).map(item => {
       const name = item.querySelector('input[name*="[name]"]')?.value
       const price = item.querySelector('input[name*="[price]"]').value
       const stock = item.querySelector('input[name*="[stock]"]').value
