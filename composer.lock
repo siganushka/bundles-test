@@ -3265,7 +3265,7 @@
             "dist": {
                 "type": "path",
                 "url": "../product-bundle",
-                "reference": "c603a1de2e73c99aeaf5a4acbe71f8a00cfd2b7f"
+                "reference": "d4624935ce50636cec6022ffae1bea3a69744517"
             },
             "require": {
                 "bentools/cartesian-product": "^2.0",
