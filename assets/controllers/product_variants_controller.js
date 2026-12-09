@@ -32,10 +32,11 @@ export default class extends Controller {
 
     const variantsEntry = this.element.querySelectorAll('[data-siganushka-generic-collection-target="entry"]')
     const variants = Array.from(variantsEntry).filter(variantIsInvalid).map(item => {
+      const name = item.querySelector('input[name*="[name]"]')?.value
       const price = item.querySelector('input[name*="[price]"]').value
       const stock = item.querySelector('input[name*="[stock]"]').value
       const enabled = item.querySelector('input[name*="[enabled]"]')?.checked
-      return { price, stock, enabled }
+      return { name, price, stock, enabled }
     })
 
     const body = JSON.stringify({ options: event.detail.options, variants })
