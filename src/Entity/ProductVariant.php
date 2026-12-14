@@ -6,7 +6,7 @@ namespace App\Entity;
 
 use App\Repository\ProductVariantRepository;
 use Doctrine\ORM\Mapping as ORM;
-use Siganushka\OrderBundle\Model\LimitableInterface;
+use Siganushka\OrderBundle\Model\LimitableGroupingInterface;
 use Siganushka\OrderBundle\Model\OrderItemSubjectInterface;
 use Siganushka\OrderBundle\Model\OrderItemSubjectSnapshot;
 use Siganushka\OrderBundle\Model\StockableInterface;
@@ -16,7 +16,7 @@ use Siganushka\ProductBundle\Entity\AbstractProductVariant;
  * @extends AbstractProductVariant<Product, ProductOptionValue>
  */
 #[ORM\Entity(repositoryClass: ProductVariantRepository::class)]
-class ProductVariant extends AbstractProductVariant implements OrderItemSubjectInterface, StockableInterface, LimitableInterface
+class ProductVariant extends AbstractProductVariant implements OrderItemSubjectInterface, StockableInterface, LimitableGroupingInterface
 {
     public function getSubjectIdentifier(): int|string
     {
@@ -49,6 +49,11 @@ class ProductVariant extends AbstractProductVariant implements OrderItemSubjectI
     public function incrementStock(int $quantity): void
     {
         \is_int($this->stock) && $this->stock += $quantity;
+    }
+
+    public function getGroupingKey(): int|string
+    {
+        return $this->product?->getId() ?? $this->getSubjectIdentifier();
     }
 
     public function getMinQuantity(): ?int
