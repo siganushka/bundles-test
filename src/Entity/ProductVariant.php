@@ -6,9 +6,10 @@ namespace App\Entity;
 
 use App\Repository\ProductVariantRepository;
 use Doctrine\ORM\Mapping as ORM;
-use Siganushka\OrderBundle\Model\LimitableGroupingInterface;
+use Siganushka\OrderBundle\Model\LimitableInterface;
 use Siganushka\OrderBundle\Model\OrderItemSubjectInterface;
 use Siganushka\OrderBundle\Model\OrderItemSubjectSnapshot;
+use Siganushka\OrderBundle\Model\QuantityLimit;
 use Siganushka\OrderBundle\Model\StockableInterface;
 use Siganushka\ProductBundle\Entity\AbstractProductVariant;
 
@@ -16,7 +17,7 @@ use Siganushka\ProductBundle\Entity\AbstractProductVariant;
  * @extends AbstractProductVariant<Product, ProductOptionValue>
  */
 #[ORM\Entity(repositoryClass: ProductVariantRepository::class)]
-class ProductVariant extends AbstractProductVariant implements OrderItemSubjectInterface, StockableInterface, LimitableGroupingInterface
+class ProductVariant extends AbstractProductVariant implements OrderItemSubjectInterface, StockableInterface, LimitableInterface
 {
     public function getSubjectIdentifier(): int|string
     {
@@ -51,18 +52,24 @@ class ProductVariant extends AbstractProductVariant implements OrderItemSubjectI
         \is_int($this->stock) && $this->stock += $quantity;
     }
 
-    public function getGroupingKey(): int|string
+    public function getQuantityLimit(): ?QuantityLimit
     {
-        return $this->product?->getId() ?? $this->getSubjectIdentifier();
+        $min = $this->product?->getMinLimit();
+        $max = $this->product?->getMaxLimit();
+        if (null === $min && null === $max) {
+            return null;
+        }
+
+        return QuantityLimit::perGroup($this->product?->getId() ?? $this->getSubjectIdentifier(), $min, $max);
     }
 
     public function getMinQuantity(): ?int
     {
-        return $this->product?->getMinLimit();
+        return $this->getQuantityLimit()?->min;
     }
 
     public function getMaxQuantity(): ?int
     {
-        return $this->product?->getMaxLimit();
+        return $this->getQuantityLimit()?->max;
     }
 }
