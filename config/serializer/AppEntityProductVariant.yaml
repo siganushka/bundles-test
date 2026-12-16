@@ -22,6 +22,8 @@ App\Entity\ProductVariant:
             groups: [product_variant.collection, product.item, product.collection]
         subjectIdentifier:
             groups: []
+        quantityLimit:
+            groups: []
         minQuantity:
             groups: []
         maxQuantity:
