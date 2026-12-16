@@ -13,6 +13,7 @@ use Siganushka\GenericBundle\Controller\Crud\Web\EditTrait;
 use Siganushka\GenericBundle\Controller\Crud\Web\IndexTrait;
 use Siganushka\GenericBundle\Controller\Crud\Web\NewTrait;
 use Siganushka\GenericBundle\Controller\Crud\Web\ShowTrait;
+use Siganushka\GenericBundle\Dto\PageQueryDto;
 use Siganushka\OrderBundle\Dto\OrderQueryDto;
 use Siganushka\OrderBundle\Form\OrderItemType;
 use Siganushka\OrderBundle\Form\OrderType;
@@ -45,12 +46,12 @@ class OrderController extends AbstractController
     }
 
     #[Route]
-    public function index(PaginatorInterface $paginator, #[MapQueryString] OrderQueryDto $dto): Response
+    public function index(PaginatorInterface $paginator, PageQueryDto $page, #[MapQueryString] OrderQueryDto $dto): Response
     {
         $qb = $this->repository->createQueryBuilderFromDto('o', $dto);
         $countForState = $this->repository->countByStateMapping();
 
-        $pagination = $paginator->paginate($qb);
+        $pagination = $paginator->paginate($qb, $page->page, $page->size);
 
         return $this->render('order/index.html.twig', compact('pagination', 'dto', 'countForState'));
     }
