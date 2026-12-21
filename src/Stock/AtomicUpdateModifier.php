@@ -22,15 +22,15 @@ class AtomicUpdateModifier implements OrderStockModifierInterface
 
     public function increment(AbstractOrder $order): void
     {
-        $this->modifiy($order, self::INCREMENT);
+        $this->modify($order, self::INCREMENT);
     }
 
     public function decrement(AbstractOrder $order): void
     {
-        $this->modifiy($order, self::DECREMENT);
+        $this->modify($order, self::DECREMENT);
     }
 
-    private function modifiy(AbstractOrder $order, int $action): void
+    private function modify(AbstractOrder $order, int $action): void
     {
         $assignment = match ($action) {
             self::INCREMENT => 'entity.stock + :quantity',

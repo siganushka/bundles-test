@@ -87,7 +87,7 @@ final class ConfigureMenuListener
         $result->addChild('Account Center');
         $result->addChild('Account Settings');
 
-        $menu->addChild('Abount Me')->setExtra('icon', 'question-circle');
+        $menu->addChild('About Me')->setExtra('icon', 'question-circle');
         $menu->addChild('Link to Bing', ['uri' => 'https://cn.bing.com'])->setExtra('icon', 'bing')->setLinkAttribute('target', '_blank');
         $menu->addChild('Test truncate the text with an ellipsis')->setExtra('icon', 'scissors');
     }

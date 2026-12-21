@@ -27,13 +27,13 @@ class OrderAdjustmentListener
             return;
         }
 
-        $indexs = array_rand($adjustments, $num);
-        if (!\is_array($indexs)) {
-            $indexs = [$indexs];
+        $indexes = array_rand($adjustments, $num);
+        if (!\is_array($indexes)) {
+            $indexes = [$indexes];
         }
 
         $negative = [];
-        foreach ($indexs as $index) {
+        foreach ($indexes as $index) {
             $adjustment = $adjustments[$index];
             if ($adjustment->getAmount() > 0) {
                 $entity->addAdjustment($adjustments[$index]);

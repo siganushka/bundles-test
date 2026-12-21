@@ -25,11 +25,11 @@ trait AddMediaHandlerTrait
             $url = 'https:'.$url;
         }
 
-        $meida = $this->mediaManager->save($rule, FileUtils::createFromUrl($url));
+        $media = $this->mediaManager->save($rule, FileUtils::createFromUrl($url));
 
-        $this->entityManager->persist($meida);
+        $this->entityManager->persist($media);
         $this->entityManager->flush();
 
-        return $meida;
+        return $media;
     }
 }

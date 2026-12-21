@@ -35,7 +35,7 @@ return [
     'Account' => '个人页',
     'Account Center' => '个人中心',
     'Account Settings' => '个人设置',
-    'Abount Me' => '关于我们',
+    'About Me' => '关于我们',
     'Link to Bing' => 'Bing 搜索',
     'Test truncate the text with an ellipsis' => '测试菜单文字超长溢出截断效果',
     'Order items collapsed' => '%count% 个项目',

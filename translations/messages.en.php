@@ -35,7 +35,7 @@ return [
     'Account' => 'Account',
     'Account Center' => 'Account Center',
     'Account Settings' => 'Account Settings',
-    'Abount Me' => 'Abount Me',
+    'About Me' => 'About Me',
     'Link to Bing' => 'Link to Bing',
     'Test truncate the text with an ellipsis' => 'Test truncate the text with an ellipsis',
     'Order items collapsed' => '%count% items',
