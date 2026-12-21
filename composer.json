@@ -52,16 +52,16 @@
         "symfony/stopwatch": "8.2.*",
         "symfony/translation": "8.2.*",
         "symfony/twig-bundle": "8.2.*",
-        "symfony/ux-autocomplete": "^3.9.0",
+        "symfony/ux-autocomplete": "^3.9.1",
         "symfony/validator": "8.2.*",
         "symfony/workflow": "8.2.*",
         "symfony/yaml": "8.2.*",
-        "twig/extra-bundle": "^3.31",
-        "twig/intl-extra": "^3.31"
+        "twig/extra-bundle": "^3.32",
+        "twig/intl-extra": "^3.32"
     },
     "require-dev": {
         "doctrine/doctrine-fixtures-bundle": "^4.3",
-        "predis/predis": "^3.8.1",
+        "predis/predis": "^3.8.2",
         "symfony/debug-bundle": "8.2.*",
         "symfony/maker-bundle": "^1.68",
         "symfony/web-profiler-bundle": "8.2.*"
