@@ -1,17 +1,15 @@
 #!/bin/sh
 
-# 提交前跑一遍 tools:run（php-cs-fixer / twigcs / phpunit / phpstan），未通过则中止提交。
 set -e
 
 before=$(git diff | git hash-object --stdin)
 
 if ! composer tools:run; then
-    echo "tools:run 未通过，已中止本次提交。" >&2
+    printf '\033[1;31m%s\033[0m\n' "tools:run 未通过，请修复后重新提交。" >&2
     exit 1
 fi
 
-# php-cs-fixer 会直接改写文件，若本次运行改动了工作区，说明暂存的内容不是校验通过的内容
 if [ "$before" != "$(git diff | git hash-object --stdin)" ]; then
-    echo "php-cs-fixer 修正了文件，请重新 git add 后再提交。" >&2
+    printf '\033[1;31m%s\033[0m\n' "php-cs-fixer 已修正文件，请 git add 后重新提交。" >&2
     exit 1
 fi
