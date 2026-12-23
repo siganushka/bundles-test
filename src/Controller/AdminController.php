@@ -10,10 +10,11 @@ use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-class AdminController extends AbstractController
+class AdminController extends
+AbstractController
 {
     #[Route('/admin/dashboard')]
-    public function dashboard(UserRepository $userRepository, ?Security $security): Response
+    public function dashboard(   UserRepository $userRepository, ?Security $security): Response
     {
         $this->addFlash('success', 'Welcome to SiganushkaAdminBundle!');
 
