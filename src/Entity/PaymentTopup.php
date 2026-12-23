@@ -42,7 +42,7 @@ class PaymentTopup extends Payment
         return new TranslatableMessage(\sprintf('payment.type.%s', $this->getType()), ['%id%' => $this->topup->getId()]);
     }
 
-    public function supportsRefund(): bool
+    public function isRefundSupported(): bool
     {
         return false;
     }

@@ -56,6 +56,10 @@ class Order extends AbstractOrder implements DeletableInterface
 
     public function getCurrentPayment(): PaymentOrder|PaymentOrderAggregate|null
     {
-        return $this->payments->last() ?: ($this->aggregatePayments->last() ?: null);
+        $payments = array_merge($this->payments->toArray(), $this->aggregatePayments->toArray());
+
+        usort($payments, static fn (Payment $a, Payment $b): int => $b->getCreatedAt() <=> $a->getCreatedAt());
+
+        return $payments[0] ?? null;
     }
 }
