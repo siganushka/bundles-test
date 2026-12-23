@@ -60,8 +60,6 @@
         "twig/intl-extra": "^3.32"
     },
     "require-dev": {
-        "captainhook/captainhook": "^5.29",
-        "captainhook/hook-installer": "^1.0",
         "doctrine/doctrine-fixtures-bundle": "^4.3",
         "predis/predis": "^3.8.2",
         "symfony/debug-bundle": "8.2.*",
@@ -70,7 +68,6 @@
     },
     "config": {
         "allow-plugins": {
-            "captainhook/hook-installer": true,
             "php-http/discovery": true,
             "symfony/flex": true,
             "symfony/runtime": true
@@ -107,10 +104,12 @@
             "importmap:install": "symfony-cmd"
         },
         "post-install-cmd": [
-            "@auto-scripts"
+            "@auto-scripts",
+            "git config --local core.hooksPath >/dev/null 2>&1 || git config --local core.hooksPath .githooks || true"
         ],
         "post-update-cmd": [
-            "@auto-scripts"
+            "@auto-scripts",
+            "git config --local core.hooksPath >/dev/null 2>&1 || git config --local core.hooksPath .githooks || true"
         ],
         "tools:run": [
             "tools/vendor/bin/php-cs-fixer fix",
