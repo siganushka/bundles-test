@@ -21,7 +21,7 @@ class RedisNumberGeneratorTest extends TestCase
         $number = $this->numberGenerator->generate();
 
         static::assertNotEmpty($number);
-        static::assertSame(12, mb_strlen($number));
+        static::assertSame(122, mb_strlen($number));
     }
 
     // public function testPerformance(): void
