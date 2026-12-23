@@ -3069,7 +3069,7 @@
             "dist": {
                 "type": "path",
                 "url": "../media-bundle",
-                "reference": "10266816ad014fb5609c4cc0088c7b10a17d1bdb"
+                "reference": "252f2442a616faa04d901c21fd8e9bce64c29967"
             },
             "require": {
                 "doctrine/doctrine-bundle": "^2.18|^3.0",
