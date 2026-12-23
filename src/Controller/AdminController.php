@@ -13,9 +13,9 @@ use Symfony\Component\Routing\Attribute\Route;
 class AdminController extends AbstractController
 {
     #[Route('/admin/dashboard')]
-    public function dashboard(UserRepository $userRepository, ?Security $security): Response
+    public function dashboard(  UserRepository $userRepository, ?Security $security): Response
     {
-        $this->addFlash('success', 'Welcome to SiganushkaAdminBundle!');
+        $this->addFlash(  'success', 'Welcome to SiganushkaAdminBundle!');
 
         try {
             // The "symfony/security-bundle" is optional
