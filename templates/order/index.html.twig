@@ -108,17 +108,18 @@
         <td class="text-nowrap">{{ _item.adjustmentsTotal|intl_currency }}</td>
         <td class="text-nowrap">{{ _item.total|intl_currency }}</td>
         <td class="text-nowrap">
-          {% if _item.currentPayment %}
-            <span class="text-{{ _item.currentPayment.state.theme }}">{{ _item.currentPayment.state|trans }}</span>
-            [{{ ('payment.gateway.' ~ _item.currentPayment.gateway)|trans }}]
+          {% set _payment = _item.currentPayment %}
+          {% if _payment %}
+            <span class="text-{{ _payment.state.theme }}">{{ _payment.state|trans }}</span>
+            [{{ ('payment.gateway.' ~ _payment.gateway)|trans }}]
 
               <div class="fs-sm m-0">
-                {% if _item.currentPayment.refundedAmount %}
-                  <span class="text-warning">已退款 {{ _item.currentPayment.refundedAmount|intl_currency }}</span>
+                {% if _payment.refundedAmount %}
+                  <span class="text-warning">已退款 {{ _payment.refundedAmount|intl_currency }}</span>
                 {% endif %}
 
-                {% if _item.currentPayment.refundableAmount %}
-                  <a href="{{ path('app_payment_refund', {number: _item.currentPayment.number}) }}">退款</a>
+                {% if _payment.refundableAmount %}
+                  <a href="{{ path('app_payment_refund', {number: _payment.number}) }}">退款</a>
                 {% endif %}
               </div>
           {% else %}

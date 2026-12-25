@@ -101,15 +101,14 @@
         "auto-scripts": {
             "cache:clear": "symfony-cmd",
             "assets:install %PUBLIC_DIR%": "symfony-cmd",
-            "importmap:install": "symfony-cmd"
+            "importmap:install": "symfony-cmd",
+            "sh .githooks/install": "script"
         },
         "post-install-cmd": [
-            "@auto-scripts",
-            "git config --local core.hooksPath >/dev/null 2>&1 || git config --local core.hooksPath .githooks || true"
+            "@auto-scripts"
         ],
         "post-update-cmd": [
-            "@auto-scripts",
-            "git config --local core.hooksPath >/dev/null 2>&1 || git config --local core.hooksPath .githooks || true"
+            "@auto-scripts"
         ],
         "tools:run": [
             "tools/vendor/bin/php-cs-fixer fix",

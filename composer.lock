@@ -2713,11 +2713,11 @@
             "dist": {
                 "type": "path",
                 "url": "../alipay-api",
-                "reference": "a41ab134d93dd3c10b5f51c6712352e3431ff5cd"
+                "reference": "e5d7ff76874581179c2b532c9331d9bdc3ed1782"
             },
             "require": {
                 "php": ">=8.2",
-                "siganushka/api-factory": "^1.3",
+                "siganushka/api-factory": "^1.4@dev",
                 "symfony/http-foundation": "^7.4|^8.0"
             },
             "type": "library",
@@ -2823,20 +2823,20 @@
             "dist": {
                 "type": "path",
                 "url": "../api-factory-bundle",
-                "reference": "a79729f7c332bb5dd7600761978604114c770039"
+                "reference": "cd0bb14d00063ae6de709ba5a34882eaec5421e7"
             },
             "require": {
                 "php": ">=8.2",
-                "siganushka/api-factory": "^1.3",
+                "siganushka/api-factory": "^1.4@dev",
                 "symfony/config": "^7.4|^8.0",
                 "symfony/dependency-injection": "^7.4|^8.0",
                 "symfony/http-kernel": "^7.4|^8.0"
             },
             "require-dev": {
-                "siganushka/alipay-api": "^1.3",
-                "siganushka/github-api": "^1.3",
-                "siganushka/wechat-api": "^1.3",
-                "siganushka/wxpay-api": "^1.3",
+                "siganushka/alipay-api": "^1.4@dev",
+                "siganushka/github-api": "^1.4@dev",
+                "siganushka/wechat-api": "^1.4@dev",
+                "siganushka/wxpay-api": "^1.4@dev",
                 "symfony/security-bundle": "^7.4|^8.0"
             },
             "type": "symfony-bundle",
@@ -2941,7 +2941,7 @@
             "dist": {
                 "type": "path",
                 "url": "../generic-bundle",
-                "reference": "36bfa17603e142a06a9c1836b53ab05a5b6101bd"
+                "reference": "7ef6c4cb6da23f12b99d1bf14001a8069b7efd69"
             },
             "require": {
                 "php": ">=8.2",
@@ -2953,7 +2953,7 @@
             "require-dev": {
                 "composer/semver": "^3.0",
                 "knplabs/knp-components": "^5.0",
-                "siganushka/doctrine-contracts": "^1.3",
+                "siganushka/doctrine-contracts": "^1.4@dev",
                 "symfony/form": "^7.4|^8.0",
                 "symfony/http-foundation": "^7.4|^8.0",
                 "symfony/intl": "^7.4|^8.0",
@@ -3014,11 +3014,11 @@
             "dist": {
                 "type": "path",
                 "url": "../github-api",
-                "reference": "bb042c19d709f63d8fdc6ff9ee2b1a7879231429"
+                "reference": "a043a0f77e9e25dee59fbe5dce3be298779e233f"
             },
             "require": {
                 "php": ">=8.2",
-                "siganushka/api-factory": "^1.3",
+                "siganushka/api-factory": "^1.4@dev",
                 "symfony/cache": "^7.4|^8.0"
             },
             "type": "library",
@@ -3069,15 +3069,15 @@
             "dist": {
                 "type": "path",
                 "url": "../media-bundle",
-                "reference": "252f2442a616faa04d901c21fd8e9bce64c29967"
+                "reference": "1491a74cef08ef471089cbe322b54b2cfc61a340"
             },
             "require": {
                 "doctrine/doctrine-bundle": "^2.18|^3.0",
                 "ext-fileinfo": "*",
                 "knplabs/knp-components": "^5.0",
                 "php": ">=8.2",
-                "siganushka/doctrine-contracts": "^1.3",
-                "siganushka/generic-bundle": "^1.3",
+                "siganushka/doctrine-contracts": "^1.4@dev",
+                "siganushka/generic-bundle": "^1.4@dev",
                 "symfony/form": "^7.4|^8.0",
                 "symfony/framework-bundle": "^7.4|^8.0",
                 "symfony/mime": "^7.4|^8.0",
@@ -3145,15 +3145,15 @@
             "dist": {
                 "type": "path",
                 "url": "../order-bundle",
-                "reference": "e25132a0fbbdc07c32c5e27ced156957e3642318"
+                "reference": "8e2fcc79f358e3a38317e915b3145ee172454e39"
             },
             "require": {
                 "doctrine/doctrine-bundle": "^2.18|^3.0",
                 "godruoyi/php-snowflake": "^3.0",
                 "knplabs/knp-components": "^5.0",
                 "php": ">=8.2",
-                "siganushka/doctrine-contracts": "^1.3",
-                "siganushka/generic-bundle": "^1.3",
+                "siganushka/doctrine-contracts": "^1.4@dev",
+                "siganushka/generic-bundle": "^1.4@dev",
                 "symfony/doctrine-bridge": "^7.4|^8.0",
                 "symfony/form": "^7.4|^8.0",
                 "symfony/framework-bundle": "^7.4|^8.0",
@@ -3212,14 +3212,14 @@
             "dist": {
                 "type": "path",
                 "url": "../payment-bundle",
-                "reference": "dc45d32b9143e005987a3a74393239bd756c5581"
+                "reference": "f754182439bd7ac5f08fe6cd8db95e136ed4743f"
             },
             "require": {
                 "doctrine/doctrine-bundle": "^2.18|^3.0",
                 "knplabs/knp-components": "^5.0",
                 "php": ">=8.2",
-                "siganushka/doctrine-contracts": "^1.3",
-                "siganushka/generic-bundle": "^1.3",
+                "siganushka/doctrine-contracts": "^1.4@dev",
+                "siganushka/generic-bundle": "^1.4@dev",
                 "symfony/form": "^7.4|^8.0",
                 "symfony/framework-bundle": "^7.4|^8.0",
                 "symfony/translation": "^7.4|^8.0",
@@ -3227,8 +3227,8 @@
             },
             "require-dev": {
                 "godruoyi/php-snowflake": "^3.0",
-                "siganushka/alipay-api": "^1.3",
-                "siganushka/wxpay-api": "^1.3",
+                "siganushka/alipay-api": "^1.4@dev",
+                "siganushka/wxpay-api": "^1.4@dev",
                 "symfony/messenger": "^7.4|^8.0"
             },
             "type": "symfony-bundle",
@@ -3279,16 +3279,16 @@
             "dist": {
                 "type": "path",
                 "url": "../product-bundle",
-                "reference": "0fb3c55945d36a7d56fea4a2e10306fad6bf209a"
+                "reference": "3e93a1072c429d386d5a15061590c3b19d202760"
             },
             "require": {
                 "bentools/cartesian-product": "^2.0",
                 "doctrine/doctrine-bundle": "^2.18|^3.0",
                 "knplabs/knp-components": "^5.0",
                 "php": ">=8.2",
-                "siganushka/doctrine-contracts": "^1.3",
-                "siganushka/generic-bundle": "^1.3",
-                "siganushka/media-bundle": "^1.3",
+                "siganushka/doctrine-contracts": "^1.4@dev",
+                "siganushka/generic-bundle": "^1.4@dev",
+                "siganushka/media-bundle": "^1.4@dev",
                 "symfony/form": "^7.4|^8.0",
                 "symfony/framework-bundle": "^7.4|^8.0",
                 "symfony/validator": "^7.4|^8.0"
@@ -3344,13 +3344,13 @@
             "dist": {
                 "type": "path",
                 "url": "../region-bundle",
-                "reference": "7da176b40e763824a80a47cfe520f85565a102e7"
+                "reference": "b956b2c6c413db807b7a0ec73b4f08f5a97dce6f"
             },
             "require": {
                 "doctrine/doctrine-bundle": "^2.18|^3.0",
                 "doctrine/orm": "^3.0",
                 "php": ">=8.2",
-                "siganushka/generic-bundle": "^1.3",
+                "siganushka/generic-bundle": "^1.4@dev",
                 "symfony/form": "^7.4|^8.0",
                 "symfony/framework-bundle": "^7.4|^8.0",
                 "symfony/http-client": "^7.4|^8.0"
@@ -3466,14 +3466,14 @@
             "dist": {
                 "type": "path",
                 "url": "../user-bundle",
-                "reference": "20562f8839409801e682aeb3daa078390ad925bd"
+                "reference": "21a3c9da2a55547bd6b210ed94e14a974696c578"
             },
             "require": {
                 "doctrine/doctrine-bundle": "^2.18|^3.0",
                 "knplabs/knp-components": "^5.0",
                 "php": ">=8.2",
-                "siganushka/doctrine-contracts": "^1.3",
-                "siganushka/generic-bundle": "^1.3",
+                "siganushka/doctrine-contracts": "^1.4@dev",
+                "siganushka/generic-bundle": "^1.4@dev",
                 "symfony/doctrine-bridge": "^7.4|^8.0",
                 "symfony/form": "^7.4|^8.0",
                 "symfony/framework-bundle": "^7.4|^8.0",
@@ -3529,11 +3529,11 @@
             "dist": {
                 "type": "path",
                 "url": "../wechat-api",
-                "reference": "1af281ade06e4200e3d3ca351637630a893f55ec"
+                "reference": "4029a77d810118d88f06527186b836e764b57d71"
             },
             "require": {
                 "php": ">=8.2",
-                "siganushka/api-factory": "^1.3",
+                "siganushka/api-factory": "^1.4@dev",
                 "symfony/cache": "^7.4|^8.0"
             },
             "type": "library",
@@ -3584,11 +3584,11 @@
             "dist": {
                 "type": "path",
                 "url": "../wxpay-api",
-                "reference": "a02a8fa565d0e8160228edaeb574c7360e842325"
+                "reference": "cdf8c82dd36b73f2d3b1be53233cb9e9f1a56bbd"
             },
             "require": {
                 "php": ">=8.2",
-                "siganushka/api-factory": "^1.3",
+                "siganushka/api-factory": "^1.4@dev",
                 "symfony/http-foundation": "^7.4|^8.0",
                 "symfony/serializer": "^7.4|^8.0"
             },
