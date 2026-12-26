@@ -50,7 +50,7 @@ class ProductController extends AbstractController
 
     protected function createEntityQueryBuilder(ProductQueryDto $dto): QueryBuilder
     {
-        return $this->repository->createQueryBuilderFromDto('p', $dto);
+        return $this->repository->createQueryBuilderWithQueryDto('p', $dto);
     }
 
     #[Route('/choices', methods: 'POST')]

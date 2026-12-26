@@ -48,10 +48,12 @@ class OrderController extends AbstractController
     #[Route]
     public function index(PaginatorInterface $paginator, PageQueryDto $page, #[MapQueryString] OrderQueryDto $dto): Response
     {
-        $qb = $this->repository->createQueryBuilderFromDto('o', $dto);
+        $qb = $this->repository->createQueryBuilderWithQueryDto('o', $dto);
+        $query = $this->repository->prepareQuery($qb->getQuery());
+
         $countForState = $this->repository->countByStateMapping();
 
-        $pagination = $paginator->paginate($qb, $page->page, $page->size);
+        $pagination = $paginator->paginate($query, $page->page, $page->size);
 
         return $this->render('order/index.html.twig', compact('pagination', 'dto', 'countForState'));
     }

@@ -12,13 +12,14 @@ use Siganushka\GenericBundle\Controller\Crud\Web\NewTrait;
 use Siganushka\GenericBundle\Controller\Crud\Web\ShowTrait;
 use Siganushka\UserBundle\Form\ChangePasswordType;
 use Siganushka\UserBundle\Form\RegistrationType;
-use Siganushka\UserBundle\Form\ResetPasswordType;
+use Siganushka\UserBundle\Form\Type\RepeatedPasswordType;
 use Siganushka\UserBundle\Form\UserType;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Validator\Constraints\NotBlank;
 
 #[Route('/users')]
 class UserController extends AbstractController
@@ -88,11 +89,16 @@ class UserController extends AbstractController
         ]);
     }
 
-    #[Route('/ResetPasswordType')]
-    public function ResetPasswordType(Request $request): Response
+    #[Route('/RepeatedPasswordType')]
+    public function RepeatedPasswordType(Request $request): Response
     {
-        $form = $this->createForm(ResetPasswordType::class)
+        $form = $this->createFormBuilder()
+            ->add('newPassword', RepeatedPasswordType::class, [
+                'label' => 'New Password',
+                'constraints' => new NotBlank(),
+            ])
             ->add('submit', SubmitType::class)
+            ->getForm()
         ;
 
         $form->handleRequest($request);
