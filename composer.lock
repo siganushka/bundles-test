@@ -1412,16 +1412,16 @@
         },
         {
             "name": "guzzlehttp/promises",
-            "version": "2.6.2",
+            "version": "2.6.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/promises.git",
-                "reference": "72e93ed2b1f3d8c09d1460c950bd5726face7ccd"
+                "reference": "3cecfccb76385ca591302f0b1ee66f57e1b63652"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/promises/zipball/72e93ed2b1f3d8c09d1460c950bd5726face7ccd",
-                "reference": "72e93ed2b1f3d8c09d1460c950bd5726face7ccd",
+                "url": "https://api.github.com/repos/guzzle/promises/zipball/3cecfccb76385ca591302f0b1ee66f57e1b63652",
+                "reference": "3cecfccb76385ca591302f0b1ee66f57e1b63652",
                 "shasum": ""
             },
             "require": {
@@ -1476,7 +1476,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/promises/issues",
-                "source": "https://github.com/guzzle/promises/tree/2.6.2"
+                "source": "https://github.com/guzzle/promises/tree/2.6.3"
             },
             "funding": [
                 {
@@ -1492,7 +1492,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-21T03:45:23+00:00"
+            "time": "2026-12-25T19:48:14+00:00"
         },
         {
             "name": "guzzlehttp/psr7",
@@ -2768,7 +2768,7 @@
             "dist": {
                 "type": "path",
                 "url": "../api-factory",
-                "reference": "9b8fc0ed317120bfc8adefb0b785d015f9accc85"
+                "reference": "e97f35f8682fee9d671c493720168edf6c40c41f"
             },
             "require": {
                 "php": ">=8.2",
@@ -2941,7 +2941,7 @@
             "dist": {
                 "type": "path",
                 "url": "../generic-bundle",
-                "reference": "7ef6c4cb6da23f12b99d1bf14001a8069b7efd69"
+                "reference": "387cce7907373db8ec183be0763407ca1b2226e6"
             },
             "require": {
                 "php": ">=8.2",
@@ -3014,7 +3014,7 @@
             "dist": {
                 "type": "path",
                 "url": "../github-api",
-                "reference": "a043a0f77e9e25dee59fbe5dce3be298779e233f"
+                "reference": "eb8babee42786dff60f193d27e05db904853b210"
             },
             "require": {
                 "php": ">=8.2",
@@ -3069,7 +3069,7 @@
             "dist": {
                 "type": "path",
                 "url": "../media-bundle",
-                "reference": "1491a74cef08ef471089cbe322b54b2cfc61a340"
+                "reference": "51acf4aeb1f57b06efd33d67476f8394cc0c3f25"
             },
             "require": {
                 "doctrine/doctrine-bundle": "^2.18|^3.0",
@@ -3145,7 +3145,7 @@
             "dist": {
                 "type": "path",
                 "url": "../order-bundle",
-                "reference": "8e2fcc79f358e3a38317e915b3145ee172454e39"
+                "reference": "8a419e0406b82ac7f12546bd09b22c0b765cb828"
             },
             "require": {
                 "doctrine/doctrine-bundle": "^2.18|^3.0",
@@ -3212,7 +3212,7 @@
             "dist": {
                 "type": "path",
                 "url": "../payment-bundle",
-                "reference": "f754182439bd7ac5f08fe6cd8db95e136ed4743f"
+                "reference": "e5962fa6899f39a8d893377c31192e0f4622f65c"
             },
             "require": {
                 "doctrine/doctrine-bundle": "^2.18|^3.0",
@@ -3228,6 +3228,7 @@
             "require-dev": {
                 "godruoyi/php-snowflake": "^3.0",
                 "siganushka/alipay-api": "^1.4@dev",
+                "siganushka/api-factory": "^1.4@dev",
                 "siganushka/wxpay-api": "^1.4@dev",
                 "symfony/messenger": "^7.4|^8.0"
             },
@@ -3279,7 +3280,7 @@
             "dist": {
                 "type": "path",
                 "url": "../product-bundle",
-                "reference": "3e93a1072c429d386d5a15061590c3b19d202760"
+                "reference": "308c4f5dfde745262b80fc455613c0d093d80c97"
             },
             "require": {
                 "bentools/cartesian-product": "^2.0",
@@ -3344,7 +3345,7 @@
             "dist": {
                 "type": "path",
                 "url": "../region-bundle",
-                "reference": "b956b2c6c413db807b7a0ec73b4f08f5a97dce6f"
+                "reference": "07d2eb44490ee343a8e7e47976231ca8825cfd67"
             },
             "require": {
                 "doctrine/doctrine-bundle": "^2.18|^3.0",
@@ -3408,7 +3409,7 @@
             "dist": {
                 "type": "path",
                 "url": "../request-token-bundle",
-                "reference": "1c33c36ec432d4b1d89184e8a9ca54e5cb7fb00d"
+                "reference": "5940d02ace20de3df43be0aa82eb86ba0e8babc4"
             },
             "require": {
                 "php": ">=8.2",
@@ -3466,7 +3467,7 @@
             "dist": {
                 "type": "path",
                 "url": "../user-bundle",
-                "reference": "21a3c9da2a55547bd6b210ed94e14a974696c578"
+                "reference": "df6a512664ff385685dd34d4c85160740f67cf19"
             },
             "require": {
                 "doctrine/doctrine-bundle": "^2.18|^3.0",
@@ -3529,7 +3530,7 @@
             "dist": {
                 "type": "path",
                 "url": "../wechat-api",
-                "reference": "4029a77d810118d88f06527186b836e764b57d71"
+                "reference": "4e049a551366d2abd250990f4fb66e1c8c2fa69c"
             },
             "require": {
                 "php": ">=8.2",
