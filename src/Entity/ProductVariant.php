@@ -6,10 +6,10 @@ namespace App\Entity;
 
 use App\Repository\ProductVariantRepository;
 use Doctrine\ORM\Mapping as ORM;
-use Siganushka\OrderBundle\Model\LimitableInterface;
 use Siganushka\OrderBundle\Model\OrderItemSubjectInterface;
 use Siganushka\OrderBundle\Model\OrderItemSubjectSnapshot;
-use Siganushka\OrderBundle\Model\QuantityLimit;
+use Siganushka\OrderBundle\Model\QuantityGroupableInterface;
+use Siganushka\OrderBundle\Model\QuantityLimitableInterface;
 use Siganushka\OrderBundle\Model\StockableInterface;
 use Siganushka\ProductBundle\Entity\AbstractProductVariant;
 
@@ -17,11 +17,16 @@ use Siganushka\ProductBundle\Entity\AbstractProductVariant;
  * @extends AbstractProductVariant<Product, ProductOptionValue>
  */
 #[ORM\Entity(repositoryClass: ProductVariantRepository::class)]
-class ProductVariant extends AbstractProductVariant implements OrderItemSubjectInterface, StockableInterface, LimitableInterface
+class ProductVariant extends AbstractProductVariant implements OrderItemSubjectInterface, QuantityGroupableInterface, StockableInterface, QuantityLimitableInterface
 {
     public function getSubjectIdentifier(): int|string
     {
         return $this->id ?? spl_object_id($this);
+    }
+
+    public function getQuantityGroupKey(): int|string|null
+    {
+        return $this->product?->getId();
     }
 
     public function getSubjectSnapshot(int $quantity): OrderItemSubjectSnapshot
@@ -52,24 +57,13 @@ class ProductVariant extends AbstractProductVariant implements OrderItemSubjectI
         \is_int($this->stock) && $this->stock += $quantity;
     }
 
-    public function getQuantityLimit(): ?QuantityLimit
+    public function getMinQuantityLimit(): ?int
     {
-        $min = $this->product?->getMinLimit();
-        $max = $this->product?->getMaxLimit();
-        if (null === $min && null === $max) {
-            return null;
-        }
-
-        return QuantityLimit::perGroup($this->product?->getId() ?? $this->getSubjectIdentifier(), $min, $max);
+        return $this->product?->getMinLimit();
     }
 
-    public function getMinQuantity(): ?int
+    public function getMaxQuantityLimit(): ?int
     {
-        return $this->getQuantityLimit()?->min;
-    }
-
-    public function getMaxQuantity(): ?int
-    {
-        return $this->getQuantityLimit()?->max;
+        return $this->product?->getMaxLimit();
     }
 }
