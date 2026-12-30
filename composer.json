@@ -61,7 +61,7 @@
     },
     "require-dev": {
         "doctrine/doctrine-fixtures-bundle": "^4.3",
-        "predis/predis": "^3.8.2",
+        "predis/predis": "^3.9.0",
         "symfony/debug-bundle": "8.2.*",
         "symfony/maker-bundle": "^1.68",
         "symfony/web-profiler-bundle": "8.2.*"

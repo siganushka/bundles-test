@@ -11239,6 +11239,7 @@
                     },
                     "order_expire_seconds": {
                         "$ref": "#/$defs/types/integer",
+                        "minimum": 1,
                         "default": 3600
                     }
                 },
@@ -11263,6 +11264,7 @@
                     },
                     "payment_cancel_seconds": {
                         "$ref": "#/$defs/types/integer",
+                        "minimum": 1,
                         "default": 3600
                     }
                 },
